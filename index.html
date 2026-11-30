@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Card Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page">
+        <header class="heading">
+            <span class="eyebrow">CREATE YOUR IDENTITY</span>
+            <h1>Profile Card Generator</h1>
+            <p>Introduce yourself with a profile card that's uniquely yours.</p>
+        </header>
+
+        <section class="workspace">
+            <form id="profileForm" class="form-panel">
+                <h2>Your details</h2>
+                <p class="subtext">Fill in the information below to create your card.</p>
+
+                <label for="name">Full name</label>
+                <input type="text" id="name" placeholder="Enter your name" required maxlength="60">
+
+                <label for="bio">Short bio</label>
+                <textarea id="bio" placeholder="Tell us a little about yourself..." required maxlength="250"></textarea>
+
+                <label for="image_url">Profile image URL <span>(optional)</span></label>
+                <input type="url" id="image_url" placeholder="https://example.com/photo.jpg">
+
+                <button type="submit" id="submitButton">Generate Profile <span>→</span></button>
+                <p id="message" role="status"></p>
+            </form>
+
+            <section class="preview-panel">
+                <div class="preview-label">LIVE RESULT</div>
+                <article id="profileCard" class="profile-card">
+                    <div class="card-top"></div>
+                    <div class="avatar-wrap">
+                        <img id="profileImage" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400" alt="Profile picture">
+                    </div>
+                    <div class="card-content">
+                        <span class="profile-tag">PROFILE</span>
+                        <h2 id="profileName">Your Name</h2>
+                        <p id="profileBio">Your bio will appear here after you submit the form.</p>
+                        <div class="card-footer">
+                            <span class="status-dot"></span>
+                            <span>PROFILE CREATED</span>
+                        </div>
+                    </div>
+                </article>
+                <p class="preview-hint">Your generated profile will appear here.</p>
+            </section>
+        </section>
+        <footer>Profile Card Generator · Built with Python & Flask</footer>
+    </main>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
